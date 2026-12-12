@@ -1,0 +1,42 @@
+2026-12-12 12:21:31 INFO  - ChromeDriver started (headless=true)
+2026-12-12 12:21:31 INFO  - Launching TuneRequest: http://localhost:8086
+2026-12-12 12:21:31 INFO  - Accepted username prompt with: Vrish
+2026-12-12 12:21:31 INFO  - === START: TC01_websiteLaunchAndHomepageValidation ===
+2026-12-12 12:21:31 INFO  - Homepage welcome heading: Welcome Back, Vrish 👋
+2026-12-12 12:21:32 INFO  - === PASS: TC01_websiteLaunchAndHomepageValidation ===
+2026-12-12 12:21:32 INFO  - ChromeDriver closed
+2026-12-12 12:21:33 INFO  - ChromeDriver started (headless=true)
+2026-12-12 12:21:33 INFO  - Launching TuneRequest: http://localhost:8086
+2026-12-12 12:21:33 INFO  - Accepted username prompt with: Vrish
+2026-12-12 12:21:33 INFO  - === START: TC02_songSearchFunctionality ===
+2026-12-12 12:21:33 INFO  - Opened Search screen
+2026-12-12 12:21:34 INFO  - Typed search query: Arijit
+2026-12-12 12:21:34 INFO  - === PASS: TC02_songSearchFunctionality ===
+2026-12-12 12:21:34 INFO  - ChromeDriver closed
+2026-12-12 12:21:35 INFO  - ChromeDriver started (headless=true)
+2026-12-12 12:21:35 INFO  - Launching TuneRequest: http://localhost:8086
+2026-12-12 12:21:35 INFO  - Accepted username prompt with: Vrish
+2026-12-12 12:21:35 INFO  - === START: TC03_songRequestFunctionality ===
+2026-12-12 12:21:35 INFO  - Opened Live Queue screen
+2026-12-12 12:21:36 INFO  - Requested song with id=s2
+2026-12-12 12:21:36 INFO  - === PASS: TC03_songRequestFunctionality ===
+2026-12-12 12:21:36 INFO  - ChromeDriver closed
+2026-12-12 12:21:37 INFO  - ChromeDriver started (headless=true)
+2026-12-12 12:21:37 INFO  - Launching TuneRequest: http://localhost:8086
+2026-12-12 12:21:37 INFO  - Accepted username prompt with: Vrish
+2026-12-12 12:21:37 INFO  - === START: TC04_songUpvoteFunctionality ===
+2026-12-12 12:21:38 INFO  - Opened Live Queue screen
+2026-12-12 12:21:38 INFO  - Clicked upvote on queue item 0
+2026-12-12 12:21:38 INFO  - === PASS: TC04_songUpvoteFunctionality ===
+2026-12-12 12:21:38 INFO  - ChromeDriver closed
+2026-12-12 12:21:39 INFO  - ChromeDriver started (headless=true)
+2026-12-12 12:21:39 INFO  - Launching TuneRequest: http://localhost:8086
+2026-12-12 12:21:40 INFO  - Accepted username prompt with: Vrish
+2026-12-12 12:21:40 INFO  - === START: TC05_liveQueueSynchronisationBetweenTwoBrowserTabs ===
+2026-12-12 12:21:40 INFO  - Opened Live Queue screen
+2026-12-12 12:21:44 INFO  - No username prompt displayed
+2026-12-12 12:21:44 INFO  - Opened Live Queue screen
+2026-12-12 12:21:44 INFO  - Requested song with id=s3
+2026-12-12 12:21:45 INFO  - === PASS: TC05_liveQueueSynchronisationBetweenTwoBrowserTabs ===
+2026-12-12 12:21:45 INFO  - ChromeDriver closed
+2026-12-12 12:21:45 INFO  - ExtentReport saved to stqa/reports/ExtentReport.html

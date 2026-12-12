@@ -1,0 +1,59 @@
+pipeline {
+    agent any
+
+    environment {
+        APP_PORT = '8086'
+        BASE_URL = 'http://localhost:8086'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Start TuneRequest Website') {
+            steps {
+                sh '''
+                    python3 -m http.server ${APP_PORT} --directory web > stqa/logs/app_server.log 2>&1 &
+                    echo $! > stqa/logs/app_server.pid
+                    sleep 2
+                    curl -sf ${BASE_URL} > /dev/null
+                '''
+            }
+        }
+
+        stage('Run Selenium POM Tests (5 Cases)') {
+            steps {
+                sh 'mvn -f stqa/selenium/pom.xml test -DbaseUrl=${BASE_URL} -Dheadless=true'
+            }
+        }
+
+        stage('Run JMeter Load Test (JT01)') {
+            steps {
+                sh '''
+                    mkdir -p stqa/reports
+                    if command -v jmeter >/dev/null 2>&1; then
+                        jmeter -n -t stqa/jmeter/JT01_Concurrent_Website_Access.jmx -l stqa/reports/jmeter_results.jtl
+                    else
+                        echo "Apache JMeter is not installed on this Jenkins agent; skipping JT01 execution."
+                    fi
+                '''
+            }
+        }
+    }
+
+    post {
+        always {
+            sh '''
+                if [ -f stqa/logs/app_server.pid ]; then
+                    kill $(cat stqa/logs/app_server.pid) || true
+                    rm -f stqa/logs/app_server.pid
+                fi
+            '''
+            junit allowEmptyResults: true, testResults: 'stqa/selenium/target/surefire-reports/*.xml'
+            archiveArtifacts artifacts: 'stqa/reports/**, stqa/screenshots/**, stqa/logs/**, stqa/docs/**', allowEmptyArchive: true
+        }
+    }
+}

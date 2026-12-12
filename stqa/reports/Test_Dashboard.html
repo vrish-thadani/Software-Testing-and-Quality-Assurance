@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TuneRequest — STQA Test Case Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --pass: #10b981;
+      --pass-bg: rgba(16, 185, 129, 0.15);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --crit: #ef4444;
+      --crit-bg: rgba(239, 68, 68, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.65rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .stat-label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-value { font-size: 1.85rem; font-weight: 700; margin-top: 6px; }
+    .stat-sub { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    input[type="search"], select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-crit { background: var(--crit-bg); color: var(--crit); }
+    code {
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      color: #c7d2fe;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>TuneRequest — STQA Test Case Dashboard</h1>
+        <p class="subtitle">Selenium POM (5 Tests) • Apache JMeter (1 Scenario) • ExtentReports • Jenkins CI</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="http://localhost:8086" target="_blank">Open Live TuneRequest App</a>
+        <a class="btn" href="ExtentReport.html" target="_blank">Extent HTML Report</a>
+        <a class="btn" href="../logs/test-execution.log" target="_blank">Execution Logs</a>
+        <a class="btn" href="../docs/Defect_Report.md" target="_blank">Defect Report</a>
+        <a class="btn" href="../docs/Traceability_Matrix.xlsx" target="_blank">Excel RTM (.xlsx)</a>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Test Cases</div>
+        <div class="stat-value">6</div>
+        <div class="stat-sub">5 Selenium POM + 1 JMeter</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Selenium Passed</div>
+        <div class="stat-value" style="color: var(--pass);">5 / 5</div>
+        <div class="stat-sub">0 Failures • 0 Skipped (16.73s)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">JMeter Load Test</div>
+        <div class="stat-value" style="color: var(--warn);">Pending</div>
+        <div class="stat-sub">50 Users • 10s Ramp • 2 Loops</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Open Defects</div>
+        <div class="stat-value" style="color: var(--crit);">5</div>
+        <div class="stat-sub">DEF-001 (Critical) to DEF-005</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Automated Test Cases</h2>
+        <div class="controls">
+          <input type="search" id="searchBox" placeholder="Search ID, title, or module..." />
+          <select id="statusFilter">
+            <option value="ALL">All Statuses</option>
+            <option value="PASS">PASS</option>
+            <option value="NOT_EXECUTED">Not Executed</option>
+          </select>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Test Case</th>
+            <th>Tool</th>
+            <th>Req ID</th>
+            <th>Verification Scope</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="testRows"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Logged Defects (TuneRequest Original App)</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Defect ID</th>
+            <th>Summary</th>
+            <th>Severity</th>
+            <th>Module</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>DEF-001</code></td>
+            <td>1-second playback timer re-renders <code>#main-content</code>, clearing active screen state</td>
+            <td><span class="badge badge-crit">Critical</span></td>
+            <td>Playback / Router</td>
+            <td>Open</td>
+          </tr>
+          <tr>
+            <td><code>DEF-002</code></td>
+            <td>Duplicate song request by same user is silently ignored without feedback</td>
+            <td><span class="badge badge-warn">Minor</span></td>
+            <td>Live Queue</td>
+            <td>Open</td>
+          </tr>
+          <tr>
+            <td><code>DEF-003</code></td>
+            <td>Live Queue is shared globally across all stages instead of per-event</td>
+            <td><span class="badge badge-warn">Major</span></td>
+            <td>Live Events / Queue</td>
+            <td>Open</td>
+          </tr>
+          <tr>
+            <td><code>DEF-004</code></td>
+            <td>Cancelling initial <code>window.prompt</code> forces hardcoded default username <code>'Vrish'</code></td>
+            <td><span class="badge badge-warn">Minor</span></td>
+            <td>Onboarding</td>
+            <td>Open</td>
+          </tr>
+          <tr>
+            <td><code>DEF-005</code></td>
+            <td>Library unlike button triggers redundant double DOM render</td>
+            <td><span class="badge badge-warn">Minor</span></td>
+            <td>My Library</td>
+            <td>Open</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const tests = [
+      {
+        id: "TC01",
+        title: "Website Launch and Homepage Validation",
+        tool: "Selenium POM",
+        req: "REQ-01",
+        scope: "Accepts username prompt, verifies title 'TuneRequest', welcome heading, hero CTA, 12 songs, and 3 playlists.",
+        status: "PASS"
+      },
+      {
+        id: "TC02",
+        title: "Song Search Functionality",
+        tool: "Selenium POM",
+        req: "REQ-02",
+        scope: "Navigates to Search, enters 'Arijit' in #search-input, and verifies filtered results ('Kesariya', 'Chaleya').",
+        status: "PASS"
+      },
+      {
+        id: "TC03",
+        title: "Song Request Functionality",
+        tool: "Selenium POM",
+        req: "REQ-03",
+        scope: "Navigates to Live Queue, selects song s2 ('Naatu Naatu'), broadcasts request, and verifies queue size increments.",
+        status: "PASS"
+      },
+      {
+        id: "TC04",
+        title: "Song Upvote Functionality",
+        tool: "Selenium POM",
+        req: "REQ-04",
+        scope: "Clicks upvote on first queued track and verifies vote count increments by 1 with 'Upvoted' state.",
+        status: "PASS"
+      },
+      {
+        id: "TC05",
+        title: "Live Queue Synchronisation Between Two Browser Tabs",
+        tool: "Selenium POM",
+        req: "REQ-05",
+        scope: "Requests 'Husn' (s3) in Tab 2 and verifies real-time BroadcastChannel sync in Tab 1 without page refresh.",
+        status: "PASS"
+      },
+      {
+        id: "JT01",
+        title: "Concurrent Website Access",
+        tool: "Apache JMeter",
+        req: "REQ-06",
+        scope: "50 virtual users, 10s ramp-up, 2 loops hitting '/', '/styles.css', and '/main.dart.js' (JMeter CLI not installed locally).",
+        status: "NOT_EXECUTED"
+      }
+    ];
+
+    const tbody = document.getElementById("testRows");
+    const searchBox = document.getElementById("searchBox");
+    const statusFilter = document.getElementById("statusFilter");
+
+    function render() {
+      const q = searchBox.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      tbody.innerHTML = "";
+
+      const filtered = tests.filter(t => {
+        const matchesStatus = status === "ALL" || t.status === status;
+        const matchesQuery = !q ||
+          t.id.toLowerCase().includes(q) ||
+          t.title.toLowerCase().includes(q) ||
+          t.tool.toLowerCase().includes(q) ||
+          t.scope.toLowerCase().includes(q);
+        return matchesStatus && matchesQuery;
+      });
+
+      for (const t of filtered) {
+        const badge = t.status === "PASS"
+          ? '<span class="badge badge-pass">PASS</span>'
+          : '<span class="badge badge-warn">Not Executed</span>';
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><code>${t.id}</code></td>
+          <td><strong>${t.title}</strong></td>
+          <td>${t.tool}</td>
+          <td><code>${t.req}</code></td>
+          <td>${t.scope}</td>
+          <td>${badge}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    searchBox.addEventListener("input", render);
+    statusFilter.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

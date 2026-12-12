@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="TuneRequest STQA Suite">
+    <listeners>
+        <listener class-name="com.tunerequest.listeners.ExtentTestListener"/>
+    </listeners>
+    <test name="TuneRequest 5 Critical Tests">
+        <classes>
+            <class name="com.tunerequest.tests.TuneRequestTests"/>
+        </classes>
+    </test>
+</suite>
